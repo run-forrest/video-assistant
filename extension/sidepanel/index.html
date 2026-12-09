@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>视频助手</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div class="brand-icon" aria-hidden="true">↗</div>
+        <div>
+          <h1>视频助手</h1>
+          <p>一个视频，分别写好各平台的文案。</p>
+        </div>
+        <span class="version">v1.0</span>
+      </header>
+
+      <form id="publish-form">
+        <section class="section material-section" aria-labelledby="material-title">
+          <div class="section-heading">
+            <h2 id="material-title"><span>01</span> 选择素材</h2>
+            <span class="subtle">各平台共用</span>
+          </div>
+          <label class="upload-zone" for="video-input">
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+            <strong id="video-name">点击选择，或拖入一个视频</strong>
+            <span id="video-meta">支持 MP4、MOV、WebM 等视频格式</span>
+            <input
+              id="video-input"
+              class="visually-hidden"
+              type="file"
+              accept="video/*,.mp4,.mov,.webm,.mkv,.avi"
+            />
+          </label>
+          <button id="remove-video" type="button" class="text-button" hidden>移除视频</button>
+          <div class="cover-grid">
+            <div class="cover-slot">
+              <label for="portrait-input">竖版封面 <span>选填 · 建议 3:4</span></label>
+              <input id="portrait-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <img id="portrait-preview" alt="竖版封面预览" hidden />
+              <button id="remove-portrait" type="button" class="text-button" hidden>
+                移除竖版封面
+              </button>
+            </div>
+            <div class="cover-slot">
+              <label for="landscape-input">横版封面 <span>选填 · 建议 16:9</span></label>
+              <input id="landscape-input" type="file" accept="image/png,image/jpeg,image/webp" />
+              <img id="landscape-preview" alt="横版封面预览" hidden />
+              <button id="remove-landscape" type="button" class="text-button" hidden>
+                移除横版封面
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section content-section" aria-labelledby="content-title">
+          <div class="section-heading">
+            <h2 id="content-title"><span>02</span> 分别填写文案</h2>
+            <span id="selected-count" class="subtle">已选择 4 个平台</span>
+          </div>
+          <div id="platform-editors" class="platform-grid"></div>
+        </section>
+
+        <section class="section options-section" aria-labelledby="options-title">
+          <div class="section-heading">
+            <h2 id="options-title"><span>03</span> 选择发布方式</h2>
+          </div>
+          <div class="mode-options">
+            <label class="mode-option"
+              ><input type="radio" name="publish-mode" value="manual" checked /><span
+                ><strong>填写后人工确认</strong
+                ><small>上传并填写，在平台页面检查后手动发布。</small></span
+              ></label
+            >
+            <label class="mode-option"
+              ><input type="radio" name="publish-mode" value="auto" /><span
+                ><strong>自动发布</strong><small>上传和填写完成后，自动点击发布。</small></span
+              ></label
+            >
+          </div>
+          <label class="check-row"
+            ><input id="schedule-toggle" type="checkbox" /><span>使用平台定时发布</span></label
+          >
+          <div id="schedule-fields" hidden>
+            <label for="schedule-datetime">发布时间</label
+            ><input id="schedule-datetime" type="datetime-local" />
+            <p class="field-hint">选择 2 小时后至 30 天内的时间。</p>
+          </div>
+          <label id="original-option" class="check-row"
+            ><input id="xhs-original" type="checkbox" /><span>在小红书声明原创</span></label
+          >
+          <p class="local-note">素材和文案保存在当前浏览器，上传由各平台官方发布页面完成。</p>
+        </section>
+
+        <div class="publish-bar">
+          <p id="form-status" role="status">选择视频，并填写已选平台的标题与简介。</p>
+          <button id="publish-button" type="submit" class="primary-button" disabled>
+            填写到 4 个平台 <span aria-hidden="true">↗</span>
+          </button>
+          <button id="stop-button" type="button" class="stop-button" hidden>
+            停止任务并关闭本次发布页
+          </button>
+        </div>
+      </form>
+
+      <section
+        id="progress-section"
+        class="section progress-section"
+        aria-labelledby="progress-title"
+        hidden
+      >
+        <div class="section-heading">
+          <h2 id="progress-title">本次任务</h2>
+          <span id="progress-summary" class="subtle"></span>
+        </div>
+        <div id="platform-progress"></div>
+        <details class="logs-details">
+          <summary>查看任务记录</summary>
+          <ol id="logs"></ol>
+        </details>
+      </section>
+      <p id="notice" class="notice" role="alert" hidden></p>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

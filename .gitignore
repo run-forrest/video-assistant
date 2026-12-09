@@ -1,0 +1,7 @@
+dist/
+release/
+node_modules/
+dev/*.mp4
+dev/*.png
+dev/*.log
+.DS_Store
